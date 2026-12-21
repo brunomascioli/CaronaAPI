@@ -112,10 +112,8 @@ class CarPersistenceTest {
             Car secondCar = createValidCar("Chevrolet", "Malibu", "ABC-1234");
             secondCar.setDriver(anotherDriver);
 
-            assertThatThrownBy(() -> {
-                carRepository.save(secondCar);
-                entityManager.flush();
-            }).isInstanceOf(DataIntegrityViolationException.class);
+            assertThatThrownBy(() -> carRepository.saveAndFlush(secondCar))
+                    .isInstanceOf(DataIntegrityViolationException.class);
         }
     }
 
